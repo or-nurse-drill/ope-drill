@@ -4,6 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>オペナース5問ドリル</title>
+<script>
+/* アクセス解析（GA4）。解答や成績は送らない。
+   ?count=off で開いた端末は以後数えない。?count=on で元に戻る。 */
+(function(){
+  var ID='G-LM8Y0REPXP',KEY='ope-drill-nocount',off=false;
+  var m=/[?&]count=(on|off)(&|$)/.exec(location.search);
+  try{
+    if(m){m[1]==='off'?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}
+    off=localStorage.getItem(KEY)==='1';
+  }catch(e){}
+  if(m)addEventListener('load',function(){
+    alert(off?'この端末のアクセスは数えません。':m[1]==='on'?'この端末のアクセスを数えます。':'設定を保存できませんでした。');
+  });
+  if(m||off||location.hostname!=='or-nurse-drill.github.io')return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());
+  gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  var s=document.createElement('script');
+  s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+  document.head.appendChild(s);
+})();
+</script>
 <meta name="claude:search" content="手術室看護師向けの4択クイズアプリ。臨床基礎（モニターの読み方・点滴の速度・針と器具・酸素と計算・採血・細菌検査・便潜血・迅速検査、図つき）、麻酔・全身管理、科別（整形外科・外科・脳外科・眼科）、手術室看護（滅菌・医療安全・感染・輸血・機器など）の分野とレベルで出題範囲を選べる。1回5問を解くと、その場で正解と解説が表示され、分野別の正答率と身についた問題の数が積み上がっていく。間違えた問題は次の回に自動で再出題される。分野を解き終えるなどの節目には、新しい問題を名前なしでリクエストできる。スマホで隙間時間に使う学習ドリル、単語帳アプリのような自習ツール。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -633,8 +656,9 @@ function rep(){
   if(!reqHit)return '';
   st.req=Object.assign({},done);for(const k of reqHit.ks)st.req[reqHit.g+':'+k]=1;save();
   const h=reqHit,v=`${h.g}：${h.t}（解いた${h.s.seen}・身についた${h.s.got}／全${h.n}問）／ほしい問題：`;
+  // 進み具合の入ったURLは href に書かない（GA4の離脱クリック計測に送らないため）
   const u=FORM.replace(/(entry\.\d+=)[^&]*/,'$1'+encodeURIComponent(v));
-  return `<div style="margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--pale)"><p style="margin:0;font-weight:700;color:var(--tealx)">${esc(h.g)}：${esc(h.t)}。おつかれさまです。</p><a class="link" id="req" href="${esc(u)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">新しい問題をリクエストする（任意・名前なし）</a><p class="note" style="margin-top:4px">ほしい分野や内容を書いて送れます。届くのは書いた内容とこの分野の進み具合だけで、名前やログインは不要です。押さなくても成績には関係ありません。</p></div>`;
+  return `<div style="margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--pale)"><p style="margin:0;font-weight:700;color:var(--tealx)">${esc(h.g)}：${esc(h.t)}。おつかれさまです。</p><a class="link" id="req" href="${esc(FORM.split('?')[0])}" data-u="${esc(u)}" onclick="window.open(this.dataset.u,'_blank','noopener');return false" target="_blank" rel="noopener" style="display:inline-flex;align-items:center">新しい問題をリクエストする（任意・名前なし）</a><p class="note" style="margin-top:4px">ほしい分野や内容を書いて送れます。届くのは書いた内容とこの分野の進み具合だけで、名前やログインは不要です。押さなくても成績には関係ありません。</p></div>`;
 }
 function backup(){
   let code='';try{code=btoa(unescape(encodeURIComponent(JSON.stringify(st))))}catch(e){}
