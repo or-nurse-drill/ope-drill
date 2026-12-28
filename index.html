@@ -602,10 +602,12 @@ function home(msg){
   app.querySelectorAll('[data-sub]').forEach(b=>b.onclick=()=>{st.sub=b.dataset.sub;save();home()});
   app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>{st.lv=b.dataset.lv;save();home()});
 }
+// 利用回数だけをGA4に送る。正誤・点数・問題番号は送らない
+function track(name,mode){try{if(typeof window.gtag==='function')window.gtag('event',name,{drill_mode:mode})}catch(e){}}
 function start(mode){
   const qs=pick(mode);if(!qs.length)return home(mode==='review'?'この範囲には間違えた問題がありません。':'この範囲には出せる問題がありません。');
   st.sess++;save();
-  run={qs,i:0,res:[]};ask();window.scrollTo(0,0);
+  run={qs,i:0,res:[],mode};track('drill_start',mode);ask();window.scrollTo(0,0);
 }
 
 function ask(){
@@ -635,6 +637,7 @@ function answer(o){
 }
 
 function result(){
+  track('drill_complete',run.mode);
   const k=run.res.filter(Boolean).length;
   const items=run.qs.map((x,i)=>`<li><b class="${run.res[i]?'':'ng'}">${run.res[i]?'正解':'不正解'}</b><span>${esc(x.q)}</span></li>`).join('');
   const line=k===run.qs.length?'全問正解です。':k>=run.qs.length-1?'あと一歩。間違えた問題は明日もう一度出ます。':'間違えた問題は明日もう一度出ます。すぐ復習したいときは「間違えた問題」から。';
