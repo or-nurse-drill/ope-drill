@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手術室見学ドリル</title>
+<script>
+/* アクセス解析（GA4）。解答や成績は送らない。
+   ?count=off で開いた端末は以後数えない。?count=on で元に戻る。 */
+(function(){
+  var ID='G-LM8Y0REPXP',KEY='ope-drill-nocount',off=false;
+  var m=/[?&]count=(on|off)(&|$)/.exec(location.search);
+  try{
+    if(m){m[1]==='off'?localStorage.setItem(KEY,'1'):localStorage.removeItem(KEY)}
+    off=localStorage.getItem(KEY)==='1';
+  }catch(e){}
+  if(m)addEventListener('load',function(){
+    alert(off?'この端末のアクセスは数えません。':m[1]==='on'?'この端末のアクセスを数えます。':'設定を保存できませんでした。');
+  });
+  if(m||off||location.hostname!=='or-nurse-drill.github.io')return;
+  window.dataLayer=window.dataLayer||[];
+  window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date());
+  gtag('config',ID,{allow_google_signals:false,allow_ad_personalization_signals:false});
+  var s=document.createElement('script');
+  s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id='+ID;
+  document.head.appendChild(s);
+})();
+</script>
+<meta name="description" content="手術室を見学する学生向けの4択クイズ。見学で見ることと、病棟でも役立つ看護の基礎を30問。名前もログインも不要。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f1e);--ink:light-dark(#13201f,#e8f3f1);--sub:light-dark(#4d5f5d,#a9c2be);--teal:#0f5e5a;--tealx:light-dark(#0f5e5a,#5fc4b8);--pale:light-dark(#e6f2f0,#14302e);--line:light-dark(#cfe0dd,#24413e);--coral:light-dark(#e2543a,#ff8a70);--card:light-dark(#ffffff,#102826)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP","Yu Gothic",Meiryo,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-weight:700;line-height:1.15;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--teal);color:#fff;padding:22px max(5vw,16px) 26px}
+header .in{max-width:640px;margin:0 auto}
+header h1{font-size:clamp(30px,8vw,44px)}
+header p{margin:6px 0 0;color:#cfeeea;font-size:15px}
+header .by{margin-top:10px;font-size:13px;color:#9fd6cf}
+main{max-width:640px;margin:0 auto;padding:20px max(5vw,16px) 48px}
+.btn{display:block;width:100%;min-height:56px;border:0;border-radius:14px;background:var(--coral);color:#fff;font-size:19px;font-weight:700;padding:12px 16px}
+.btn.alt{background:var(--pale);color:var(--tealx);border:2px solid var(--tealx)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.chip{min-height:44px;padding:8px 16px;border-radius:22px;border:2px solid var(--line);background:var(--card);font-size:15px}
+.chip[aria-pressed=true]{background:var(--tealx);border-color:var(--tealx);color:var(--bg);font-weight:700}
+.lab{font-size:14px;color:var(--sub);margin:22px 0 8px}
+.fig{margin:4px 0 14px}.fig svg{width:100%;height:auto;display:block;border-radius:10px}.fig figcaption{font-size:12px;color:var(--sub);margin-top:4px}
+.ecg{margin:4px 0 14px}.ecg svg{width:100%;height:auto;display:block;border:1px solid #e58d8d;border-radius:6px}.gs{stroke:#f6d0d0;stroke-width:.08}.gb{stroke:#ea9c9c;stroke-width:.18}.tr{fill:none;stroke:#111;stroke-width:.5;stroke-linejoin:round}.ecg text{font-size:3px;fill:#a33}.ecg figcaption{font-size:12px;color:var(--sub);margin-top:4px}
+.kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:16px}
+.kpi div{background:var(--pale);border-radius:12px;padding:12px 10px}
+.kpi b{display:block;font-family:"Zen Maru Gothic",sans-serif;font-size:28px;line-height:1.1;color:var(--tealx)}
+.kpi span{font-size:13px;color:var(--sub)}
+.bar{margin:12px 0}
+.bar .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.bar .t span{color:var(--sub);font-size:14px;white-space:nowrap}
+.track{height:12px;border-radius:6px;background:var(--pale);overflow:hidden;margin-top:5px}
+.fill{height:100%;background:var(--tealx);border-radius:6px;transition:width .4s}
+.note{font-size:13px;color:var(--sub);margin-top:22px}
+.link{background:none;border:0;padding:10px 0;color:var(--tealx);text-decoration:underline;font-size:15px;min-height:44px}
+.how{background:var(--pale);border-radius:14px;padding:4px 16px;margin-bottom:16px}
+.how summary{min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--tealx);cursor:pointer}
+.chips.sub{margin-top:0}.chip:disabled{opacity:.45;cursor:default}
+.grp summary{list-style:none;cursor:pointer}.grp summary::-webkit-details-marker{display:none}
+.grp .subs{padding:2px 0 6px 14px;border-left:3px solid var(--line);margin-left:4px}
+.bar.big1 .t b{font-size:16px}.bar.soon{opacity:.5}
+.how ol{margin:4px 0 12px;padding-left:1.3em}.how li{margin:6px 0;font-size:15px}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;color:var(--sub)}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--tealx)}.dots i.ng{background:var(--coral)}.dots i.now{outline:2px solid var(--tealx);outline-offset:1px}
+.tag{display:inline-block;font-size:13px;padding:2px 10px;border-radius:10px;background:var(--pale);color:var(--tealx);margin:14px 6px 0 0}
+.q{font-size:clamp(19px,4.8vw,22px);font-weight:700;line-height:1.5;margin:10px 0 16px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;min-height:56px;padding:13px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-size:17px;line-height:1.5}
+.opt .k{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--pale);color:var(--tealx);font-weight:700;font-size:15px}
+.opt.ok{border-color:var(--tealx);background:var(--pale)}.opt.ok .k{background:var(--tealx);color:var(--bg)}
+.opt.ng{border-color:var(--coral)}.opt.ng .k{background:var(--coral);color:#fff}
+.opt:disabled{cursor:default}
+.fb{margin-top:16px;padding:16px;border-radius:14px;background:var(--pale)}
+.fb h2{font-size:22px;color:var(--tealx)}.fb.ng h2{color:var(--coral)}
+.fb p{margin:8px 0 0}
+.res{font-size:clamp(40px,12vw,60px);color:var(--tealx);margin:8px 0}
+.list{list-style:none;padding:0;margin:16px 0}
+.list li{display:flex;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.list b{flex:none;font-size:13px;padding:2px 8px;border-radius:8px;height:fit-content;background:var(--tealx);color:var(--bg)}
+.list b.ng{background:var(--coral);color:#fff}
+textarea{width:100%;min-height:110px;font:16px/1.4 ui-monospace,Menlo,monospace;padding:10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);word-break:break-all}
+.msg{font-size:15px;margin-top:8px;color:var(--tealx)}
+</style>
+<style>
+.gl{margin:0 0 16px;padding:10px 14px;border-radius:12px;background:var(--pale);font-size:14px}.gl b{color:var(--tealx)}
+.sv{margin-top:22px;padding:16px;border-radius:14px;background:var(--pale)}.sv h2{font-size:20px;color:var(--tealx)}.sv p{margin:8px 0 12px;font-size:15px}
+a.btn{text-align:center;text-decoration:none;display:grid;place-items:center}
+</style>
+<header><div class="in"><h1>手術室見学ドリル</h1><p>1回5問・1〜2分、全30問。見学で見ることと、病棟でも役立つ基礎を学べます。</p><p class="by">作成：麻）HASEGAWA</p></div></header>
+<main id="app" aria-live="polite"></main>
+
+<script>
+{
+const Q=[
+{id:'見-01',cat:'見学',lv:'A',f:'room',q:'手術室で見学するとき、青い布をかけた器械台のそばでの動き方として正しいものはどれか。',c:['30cm以上離れ、手術台との間は通らない','布に触れないよう注意すれば、すぐ横に立ってよい','手を消毒していれば、布の端には触れてよい','背中を向ければ、器械台と手術台の間を通ってよい'],e:'布の上は、菌がいない状態に保たれた「清潔な場所」。服が少し触れただけでも、器械や布を取り替えることになる。背中を向けると触れたことに気づけないので、清潔な場所は目で見ながら離れて動く。立つ場所は施設で決まっていることが多いので、最初にスタッフに聞く。',g:[['器械台','手術で使う道具を並べる台']]},
+{id:'見-02',cat:'見学',lv:'A',f:'room',q:'手術室の看護師には「器械出し」と「外回り」の2つの役割がある。外回り看護師の仕事はどれか。',c:['患者の観察や記録をし、必要な物品をそろえる','滅菌ガウンを着て、執刀医に器械を手渡す','麻酔薬の種類と量を決める','執刀医の向かい側で手術の助手をする'],e:'外回り看護師は、滅菌ガウンを着ずに部屋全体を見る役割。患者の体位や体温に気を配り、記録、物品の準備、病棟や家族との連絡も行う。器械出し看護師は、手術の進み方を先読みして器械を渡す。見学では2人の動きを見比べると役割の違いがよくわかる。',g:[['執刀医','手術を中心になって行う医師']]},
+{id:'見-03',cat:'見学',lv:'A',q:'手術の見学中に、気分が悪くなって目の前が暗くなってきた。どうするのがよいか。',c:['すぐ近くのスタッフに伝え、その場でしゃがむ','一人で急いで部屋の外へ歩いて出る','迷惑をかけないよう、治まるまで立って我慢する','器械台につかまって休む'],e:'立ったまま我慢したり一人で歩いたりすると、倒れて頭を打つことがある。早めに声を出し、清潔な場所から離れる向きにしゃがむか座る。見学で気分が悪くなるのは珍しくなく、恥ずかしいことではない。朝食と水分をとり、ときどき足を動かすと予防になる。'},
+{id:'見-04',cat:'見学',lv:'A',q:'手術室に入るときの帽子とマスクの着け方として正しいものはどれか。',c:['髪をすべて帽子に入れ、マスクで鼻と口を覆う','前髪は出してよいが、後ろ髪は帽子に入れる','息苦しいときは、マスクから鼻だけ出してよい','見学者は手術台から離れるので、帽子はいらない'],e:'髪の毛やふけ、口や鼻から出るしぶきには菌がついている。傷に落ちると感染の原因になるため、見学者も同じように覆う。着けた後にマスクの表面を触った手には菌がつくので、触ったら手を消毒する。'},
+{id:'見-05',cat:'見学',lv:'A',q:'全身麻酔の手術中、麻酔科医が行っていることはどれか。',c:['呼吸や血圧を見続け、薬や輸液を調整する','眠った後は部屋を離れ、終わるころに戻って起こす','執刀医に使う器械を手渡す','傷を縫う糸の種類を決める'],e:'手術中は、出血や手術の刺激で血圧や脈拍が変わり続ける。麻酔科医は患者のそばで変化を見て、薬、点滴、人工呼吸を調整している。見学では、手術が大きく動いた場面でモニターの数字がどう変わるかを見てみるとよい。',g:[['輸液','点滴で水分や電解質を体に入れること']]},
+{id:'見-06',cat:'見学',lv:'A',q:'手術台の上にある大きなライト（無影灯）の特徴はどれか。',c:['いろいろな方向から光を当て、手元に影ができにくい','強い紫外線を当て、手術中の傷を消毒し続けている','光の熱で、患者の体を温めている','光の色で、出血の量を知らせる'],e:'ふつうの照明では、医師の頭や手の影で傷の中が見えにくくなる。無影灯は多くの光を別々の方向から集め、一部がさえぎられても明るさを保つ。中央の持ち手は、滅菌したカバーを付けて執刀医が動かすことが多いので、見学者は触らない。'},
+{id:'見-07',cat:'見学',lv:'A',q:'手術を始める直前、全員が手を止めて患者の名前や手術の場所を声に出して確認し始めた。見学者はどうするのがよいか。',c:['話や移動をやめ、静かに確認を聞く','スタッフの手が空いた時間なので、質問する','今のうちに、見やすい場所へ移動する','確認の輪に入り、器械を数えるのを手伝う'],e:'これは「タイムアウト」といい、患者や手術部位の取り違えを防ぐための大切な確認。全員が集中できるよう、見学者も静かにする。質問は、確認が終わって落ち着いてから、声をかけてよいか聞いてからにする。'},
+{id:'見-08',cat:'見学',lv:'A',q:'見学中に、自分のひじが滅菌された布に触れたかもしれない。どうするのがよいか。',c:['すぐに「触れたかもしれません」と伝える','はっきり触れたと言えないので、黙っておく','触れた所を、自分でアルコール綿で拭く','手術が終わってから、担当の先生に話す'],e:'触れたかもしれない場所は「清潔ではない」と考えて、スタッフが布や器械を取り替える。早くわかれば、すぐ対処できる。アルコールで拭いても滅菌された状態には戻らない。正直に伝えることが、患者を感染から守る行動になる。',g:[['滅菌','すべての菌をなくす処理']]},
+{id:'見-09',cat:'見学',lv:'A',q:'見学の感想をSNSに書きたい。患者のプライバシーを守る行動として正しいものはどれか。',c:['手術や患者のことは、名前を伏せても書かない','患者の名前を書かなければ、手術の内容は書いてよい','友人だけに見える設定なら、書いてよい','写真に患者の顔が写っていなければ、載せてよい'],e:'名前がなくても、日付、病院、病気の組み合わせで誰のことかわかる場合がある。限定公開でも、画面を写されれば広がる。電車や食堂での会話も同じ。見学で知ったことを外で話さない義務は、見学が終わった後も続く。'},
+{id:'見-10',cat:'見学',lv:'A',q:'全身麻酔の手術で、人工呼吸が必要になることが多いのはなぜか。',c:['麻酔に使う薬で、自分で呼吸する力が弱くなるから','手術室の空気は、酸素が少ないから','寝ている間のいびきを防ぎ、手術を静かに進めるため','肺を休ませると、傷が早く治るから'],e:'麻酔薬や鎮痛薬は呼吸を弱くし、筋弛緩薬は呼吸に使う筋肉も動かなくする。そのため、口からのどや気管に管などを入れて、機械や手で呼吸を助ける。手術が終わって薬の効果が切れ、自分で十分に呼吸できることを確かめてから管を抜く。',g:[['筋弛緩薬','筋肉の力を抜く薬']]},
+
+{id:'病-01',cat:'清潔と感染予防',lv:'A',q:'アルコール消毒ではなく、石けんと流水で手を洗うべき場面はどれか。',c:['下痢や嘔吐のある患者のケアをした後','患者の脈を測る前','病室に入る前','カルテの入力を終えて、次の患者の所へ行く前'],e:'ノロウイルスや、下痢を起こすクロストリディオイデス・ディフィシルという菌には、アルコールが効きにくい。流水で洗い流すことが大切。手に目に見える汚れがあるときも、石けんと流水を使う。それ以外の多くの場面では、手早くできるアルコール消毒が基本になる。'},
+{id:'病-02',cat:'清潔と感染予防',lv:'A',q:'手袋をして患者のケアをした。手袋を外した後の手の清潔について正しいものはどれか。',c:['手袋を外したら、毎回手を消毒するか洗う','手袋が破れていなければ、何もしなくてよい','次の患者も同じ手袋なら、手の消毒はいらない','手袋の上からアルコール消毒すれば、外さなくてよい'],e:'手袋には目に見えない小さな穴があることがあり、外すときに手が汚れることも多い。手袋は手指消毒の代わりにはならない。手袋は患者ごとに替え、同じ患者でも汚れた場所から清潔な場所へ移るときは替える。'},
+{id:'病-03',cat:'体の観察',lv:'A',q:'患者の呼吸数を数えるときのコツとして正しいものはどれか。',c:['数えていると気づかれないように、胸の動きを見る','「今から呼吸を数えます」と伝え、深呼吸してもらう','会話をしながら、息つぎの回数を数える','脈拍数を4で割って計算する'],e:'呼吸は自分の意思で変えられるので、見られていると思うと速さが変わりやすい。脈を測った後、手首に触れたまま胸の動きを見て数える方法がよく使われる。回数だけでなく、深さ、リズム、苦しそうな様子も見る。'},
+{id:'病-04',cat:'体の観察',lv:'A',q:'成人が安静にしているときの、1分間の呼吸数の正常の目安はどれか。',c:['12〜20回','4〜8回','25〜35回','40〜60回'],e:'呼吸数は、体の具合が悪くなるときに早くから変わりやすい大切なサイン。血圧や脈拍が普段どおりでも、呼吸が速いときは注意する。機械で自動的に測れないことが多く、見落とされやすいので、自分の目で数える習慣をつける。数値は目安で、教科書により少し違う。'},
+{id:'病-05',cat:'体の観察',lv:'B',q:'目を閉じている患者に普通の声で呼びかけると、すぐに目を開けた。JCSではどれにあたるか。',c:['II-10','I-1','II-30','III-100'],e:'JCSは、まず「目を開けているか」で大きく分ける。何もしなくても目を開けていればI、刺激すると開けるならII、刺激しても開けないならIII。IIの中では、普通の呼びかけで開けるのが10、大きな声や体を揺さぶって開けるのが20、痛みを加えながら呼びかけてやっと開けるのが30。',g:[['JCS','意識の状態を数字で表す、日本でよく使われるものさし']]},
+{id:'病-06',cat:'体の観察',lv:'A',q:'わきの下で体温を測るとき、正しい方法はどれか。',c:['汗を拭き、体温計の先をわきの中央のくぼみに当てる','汗をかいたまま、体温計の先をわきの前の端に当てる','服の上から、体温計をわきにはさむ','入浴のすぐ後に測る'],e:'汗が残っていると、皮膚が冷えて低く出やすい。体温計は前の下の方から斜め上に向けて入れ、わきをしっかり閉じる。入浴、食事、運動のすぐ後は変わりやすいので避ける。いつもの体温（平熱）と比べることも大切。'},
+{id:'病-07',cat:'体の観察',lv:'A',q:'座っている患者の上腕で血圧を測る。腕の位置として正しいものはどれか。',c:['カフを巻いた所を、心臓と同じ高さにする','カフを巻いた所が、心臓より高くなるように上げる','腕を体の横に下げて、だらりとさせる','高さはどこでも、結果は変わらない'],e:'腕が心臓より低いと血圧は高く、心臓より高いと低く出る。机や枕で腕を支え、力を抜いてもらう。測る前は数分静かに座り、測っている間は話をしない。厚い服をまくり上げて腕を締めつけることも避ける。',g:[['カフ','血圧計の、腕に巻く布の部分']]},
+{id:'病-08',cat:'体の観察',lv:'A',q:'患者の唇と爪の色が青紫色になっている。まず考えることはどれか。',c:['血液の中の酸素が足りないかもしれない','血圧が高すぎるかもしれない','熱が上がり始めたしるしで、心配はいらない','水分をとりすぎたかもしれない'],e:'これを「チアノーゼ」という。意識、呼吸、SpO2をすぐに確かめ、一人で抱えずスタッフを呼ぶ。手足が冷えて指先だけ青くなることもあるが、唇や舌まで青いときは特に急ぐ。貧血が強い人では、酸素が足りなくても青く見えにくい。',g:[['SpO2','指先などに機械を付けて測る、血液の酸素の割合']]},
+{id:'病-09',cat:'生活を支える',lv:'A',q:'尿の管（膀胱留置カテーテル）が入っている患者の、尿をためる袋の位置として正しいものはどれか。',c:['膀胱より低くし、床にはつけない','患者のおなかの上に置く','膀胱より低ければ、床に直接置いてよい','点滴台の高い所に、点滴と並べてかける'],e:'袋が膀胱より高いと、尿が逆流して感染の原因になる。床につけると、袋の出口が汚れやすい。車いすやベッドに移るときも、袋の高さと管の引っぱりに注意する。管が体の下で折れていないかも見る。',g:[['膀胱','尿をためておく臓器']]},
+{id:'病-10',cat:'生活を支える',lv:'A',q:'車いすに座っている患者が、ベッドへ移るために立ち上がる。その前に行うことはどれか。',c:['両側のブレーキをかけ、足をのせる板を上げる','ブレーキを外し、車いすが動けるようにする','足をのせる板に、両足をのせたまま立ってもらう','片側だけブレーキをかける'],e:'ブレーキがかかっていないと、立つときに車いすが後ろへ動いて転ぶ。足をのせる板（フットサポート）に乗ったまま立つと、車いすごと前に倒れることがある。足が床についていること、履物が脱げないこと、点滴や管が引っかからないことも見る。'},
+{id:'病-11',cat:'生活を支える',lv:'A',q:'ふらつきのある患者のベッドから離れる前に、確認することはどれか。',c:['ナースコールが手の届く所にあり、ベッドが低くなっている','ナースコールは、落ちないよう壁にかけてある','ケアしやすいよう、ベッドが高いままになっている','歩く練習になるよう、よく使う物を遠くに置いてある'],e:'患者は「呼ぶのが悪い」と思って一人で動き、転ぶことがある。手の届く所にナースコールと眼鏡や水などを置き、「動くときは呼んでください」と伝える。ベッドの高さやキャスターのロック、床の水や物も見る。柵の使い方は施設の決まりに従う。'},
+{id:'病-12',cat:'生活を支える',lv:'A',q:'仰向けで長く寝ている患者で、床ずれ（褥瘡）が最もできやすい部位はどれか。',c:['おしりの中央（仙骨部）','おなかの中央（へその周り）','太ももの前側（大腿前面）','胸の中央（胸骨部）'],e:'骨が出ていて、体の重みが集中する所にできやすい。仰向けでは仙骨部のほか、かかと、後頭部、肩甲骨の所も見る。押しても白くならない赤みは、床ずれの始まりかもしれない。横向きでは、腰の横の骨（大転子部）やくるぶしに注意する。'},
+{id:'病-13',cat:'生活を支える',lv:'A',q:'手術の後、医師の許可が出たら早めに体を起こしたり歩いたりする。その目的として正しいものはどれか。',c:['肺炎や、足の血管に血のかたまりができるのを防ぐ','痛み止めを使わず、自分の力だけで治せるようにする','傷をわざと動かして、強くする','病室を早く空けるため'],e:'寝たままだと、痰がたまりやすく、足の血の流れも悪くなる。筋力も落ちやすい。早く動くことは、腸の動きの回復にも役立つ。痛みを我慢させず、痛み止めを上手に使って動く。最初に起きるときは立ちくらみが多いので、必ずスタッフが付き添う。'},
+{id:'病-14',cat:'生活を支える',lv:'A',q:'飲み込む力が弱くなった患者の食事を手伝う。むせ（誤嚥）を防ぐ姿勢はどれか。',c:['上半身を起こし、あごを軽く引く','背すじを伸ばし、あごを上げて天井を見る','平らに寝て、顔を上に向ける','体を後ろにそらす'],e:'あごが上がると、食べ物が気管に入りやすい。一口は少なめにし、飲み込んだことを確かめてから次を運ぶ。食後もしばらく体を起こしておくと、逆流を防げる。体を起こす角度は患者の状態で違うので、担当の看護師や言語聴覚士の指示に従う。',g:[['誤嚥','食べ物やつばが、誤って気管に入ること']]},
+{id:'病-15',cat:'安全と報告',lv:'A',q:'薬を間違えないための確認「6つのR（正しい〇〇）」に含まれないものはどれか。',c:['正しい値段','正しい患者','正しい用量','正しい時間'],e:'6つのRは、正しい患者、薬、目的、用量、用法（飲む・注射するなどの方法）、時間。Rは英語のRight（正しい）の頭文字。薬を取り出すとき、準備するとき、戻すときなど、決まった場面で繰り返し確かめる。確認の回数や二人で見る場面は施設の決まりに従う。'},
+{id:'病-16',cat:'安全と報告',lv:'B',q:'患者の具合が悪いことを、SBARという順番で報告する。最初に伝えることはどれか。',c:['今、患者に何が起きているか','患者のこれまでの病気と治療の経過','自分が考えた原因','相手にしてほしいこと'],e:'SBARは、S：状況（今起きていること）、B：背景（病気や経過）、A：評価（自分の考え）、R：提案・依頼（してほしいこと）の順。例「〇号室の患者さんが息苦しいと言っています」から始める。学生のうちは、考えがまとまらなくてもSだけで早く伝えてよい。'},
+{id:'病-17',cat:'急変と処置',lv:'B',q:'倒れている人に反応がなく、しゃくりあげるような途切れ途切れの呼吸をしている。どう判断するか。',c:['心臓が止まっていると考え、胸骨圧迫を始める','呼吸があるので、横向きに寝かせて様子を見る','しゃっくりなので、水を飲ませる','呼吸が落ち着くまで、10分待つ'],e:'これは「死戦期呼吸」といい、心臓が止まった直後に見られることがある。普段どおりの呼吸ではないので、心停止として扱う。大声で助けを呼び、応援とAEDを頼みながら、すぐに胸骨圧迫を始める。普段どおりの呼吸か迷うときも、始めてよい。',g:[['胸骨圧迫','胸の真ん中を強く速く押し、血液を送る方法（心臓マッサージ）']]},
+{id:'病-18',cat:'急変と処置',lv:'A',q:'AEDのパッドを貼ろうとしたら、倒れている人の胸が汗でぬれていた。どうするか。',c:['乾いた布で胸を拭いてから、パッドを貼る','ぬれたまま、すぐにパッドを貼る','アルコールをたっぷりかけて消毒してから貼る','AEDは使わず、乾くまで待つ'],e:'胸がぬれていると、パッドがはがれやすく、電気が体の表面を流れて心臓に届きにくい。手早く拭いて貼る。アルコールは燃える危険があるので使わない。貼り薬は、はがして薬を拭き取る。準備の間も、できるだけ胸骨圧迫を続ける。',g:[['AED','心臓のけいれんを電気で止める機械。音声で使い方を教えてくれる']]},
+{id:'病-19',cat:'急変と処置',lv:'B',q:'ふつうの酸素マスク（袋の付いていないもの）は、酸素の流量を少なくしすぎてはいけない。その理由はどれか。',c:['マスクにたまった自分の息を、また吸ってしまうから','酸素が冷たくなりすぎるから','マスクの中が乾きすぎるから','酸素の濃度が高くなりすぎて、肺を傷めるから'],e:'吐いた息には二酸化炭素が多い。酸素の流れが少ないと、マスクの中に残った息を洗い流せない。そのため、ふつうの酸素マスクは1分に5L以上が目安。それより少なくてよい患者には、鼻に付ける管（鼻カニューラ）を使うことが多い。流量は医師の指示で決まり、自分の判断で変えない。'},
+{id:'病-20',cat:'急変と処置',lv:'A',q:'糖尿病の薬を使っている患者が、食事の前に冷や汗をかき、手がふるえている。まず疑うことはどれか。',c:['低血糖','高血圧','脱水','食べすぎ'],e:'血糖が下がりすぎると、冷や汗、ふるえ、動悸、強い空腹感が出る。進むと、ぼんやりしたり意識を失ったりする。すぐスタッフに伝え、血糖を測る。意識があり飲み込めるなら、ブドウ糖10gを目安にとる方法が一般的。手順は施設の決まりに従う。',g:[['動悸','心臓がどきどきすること']]},
+];
+
+// 匿名アンケート（Googleフォーム）の回答用URL。空にすると案内は出ない。
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLSdV8p-sy08JH0qeQyUjjStreqy_U_8hhWxZetuhYAFKbx4wMA/viewform';
+const SURVEY_AT=10;
+const FIG={room:`<figure class="fig"><svg viewBox="0 0 320 200" role="img" aria-label="手術室を上から見た図"><rect width="320" height="200" rx="10" fill="#f4faf9"/>
+<rect x="105" y="78" width="120" height="40" rx="8" fill="#7fb6d9" stroke="#33607c" stroke-width="1.5"/><text x="165" y="102" font-size="12" text-anchor="middle" fill="#0b2536">手術台（患者）</text>
+<rect x="238" y="62" width="62" height="72" rx="4" fill="#7fb6d9" stroke="#33607c" stroke-width="1.5"/><text x="269" y="102" font-size="12" text-anchor="middle" fill="#0b2536">器械台</text>
+<rect x="22" y="76" width="50" height="44" rx="4" fill="#e5e7eb" stroke="#777"/><text x="47" y="102" font-size="12" text-anchor="middle" fill="#222">麻酔器</text>
+<g font-size="11" text-anchor="middle" fill="#222"><circle cx="88" cy="98" r="8" fill="#f2c14e"/><text x="88" y="138">麻酔科医</text>
+<circle cx="150" cy="62" r="8" fill="#0f5e5a"/><text x="150" y="46">執刀医</text><circle cx="165" cy="134" r="8" fill="#0f5e5a"/><text x="165" y="156">助手</text>
+<circle cx="225" cy="62" r="8" fill="#0f5e5a"/><text x="225" y="46">器械出し</text><circle cx="60" cy="170" r="8" fill="#e08a6d"/><text x="60" y="193">外回り</text></g></svg><figcaption>手術室を上から見た図（例）。青い所が滅菌された布で覆われた場所。配置は手術や施設で変わる。</figcaption></figure>`};
+const LV={A:'A 基礎',B:'B 標準',C:'C 応用'};
+const KEY='ope-drill-student-v1';
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+// q[id]=最後に解いたとき正解だったか（true/false）、n=解いた数、sv=アンケートを案内したか
+const blank=()=>({q:{},n:0,sv:false});
+let st=blank();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.q)st=Object.assign(blank(),s)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const seen=()=>Q.filter(x=>x.id in st.q),wrongs=()=>Q.filter(x=>st.q[x.id]===false);
+let run=null;
+// 利用回数だけをGA4に送る。正誤・点数・問題番号は送らない
+const track=(name,mode)=>{try{if(typeof window.gtag==='function')window.gtag('event',name,{drill_mode:mode,drill_field:'見学ドリル'})}catch(e){}};
+
+function pick(mode){
+  if(mode==='review')return shuffle(wrongs()).slice(0,5);
+  // まだ解いていない問題から、見学2問・病棟でも使う基礎3問の割合で出す
+  const fresh=shuffle(Q.filter(x=>!(x.id in st.q))),v=fresh.filter(x=>x.cat==='見学'),w=fresh.filter(x=>x.cat!=='見学');
+  const p=[...v.slice(0,2),...w.slice(0,3)];
+  for(const x of [...fresh,...shuffle(wrongs()),...shuffle(Q)]){if(p.length>=5)break;if(!p.includes(x))p.push(x)}
+  return shuffle(p.slice(0,5));
+}
+function home(){
+  run=null;
+  const s=seen().length,w=wrongs().length,done=s===Q.length;
+  app.innerHTML=`${done?'<p class="res big" style="font-size:30px">30問すべて解きました</p><p>おつかれさまでした。もう一度解くこともできます。</p>':''}
+  <button class="btn" id="go">${s?(done?'もう一度5問':'続きの5問'):'5問はじめる'}</button>
+  <div style="margin-top:10px"><button class="btn alt" id="rev" ${w?'':'disabled'}>間違えた問題（${w}）</button></div>
+  <div class="bar" style="margin-top:22px"><div class="t"><b>解いた問題</b><span>${s} / ${Q.length}問</span></div><div class="track"><div class="fill" style="width:${s/Q.length*100}%"></div></div></div>
+  <p class="note">名前もログインもいりません。解いた記録はこのスマホの中だけに残り、点数が先生や病院に届くことはありません。続きを解くときは、同じブラウザで開いてください。</p>
+  <p class="note">数値や手順は一般的な目安です。実際の場面では、施設の決まりとスタッフの指示に従ってください。看護の内容は、リーダー看護師に確認してもらう前提で作っています。</p>
+  ${s?'<button class="link" id="rs">記録を消して最初から</button>':''}`;
+  app.querySelector('#go').onclick=()=>start('normal');
+  app.querySelector('#rev').onclick=()=>start('review');
+  const r=app.querySelector('#rs');if(r)r.onclick=()=>{if(confirm('このスマホの記録を消して、最初から始めますか？')){st=blank();save();home()}};
+}
+function start(mode){const qs=pick(mode);if(!qs.length)return home();run={qs,i:0,res:[],mode};track('drill_start',mode);ask()}
+function ask(){
+  const x=run.qs[run.i];
+  const dots=run.qs.map((_,k)=>`<i class="${k<run.i?(run.res[k]?'ok':'ng'):k===run.i?'now':''}"></i>`).join('');
+  app.innerHTML=`<div class="top"><span>${run.i+1} / ${run.qs.length}問</span><div class="dots" aria-hidden="true">${dots}</div><button class="link" id="quit">やめる</button></div>
+  <span class="tag">${esc(x.cat)}</span><span class="tag">${esc(LV[x.lv])}</span>
+  <p class="q">${esc(x.q)}</p>${x.f?FIG[x.f]:''}${x.g?`<div class="gl">${x.g.map(([a,b])=>`<div><b>${esc(a)}</b>：${esc(b)}</div>`).join('')}</div>`:''}
+  <div class="opts">${shuffle([0,1,2,3]).map((o,k)=>`<button class="opt" data-o="${o}"><span class="k">${'ABCD'[k]}</span><span>${esc(x.c[o])}</span></button>`).join('')}</div>
+  <div id="fb"></div>`;
+  app.querySelector('#quit').onclick=home;
+  app.querySelectorAll('.opt').forEach(b=>b.onclick=()=>answer(+b.dataset.o));
+  window.scrollTo(0,0);
+}
+function answer(o){
+  const x=run.qs[run.i],ok=o===0,last=run.i===run.qs.length-1;
+  st.q[x.id]=ok;st.n++;save();run.res.push(ok);
+  app.querySelectorAll('.opt').forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===0)b.classList.add('ok');else if(v===o)b.classList.add('ng')});
+  const fb=app.querySelector('#fb');
+  fb.innerHTML=`<div class="fb ${ok?'':'ng'}"><h2>${ok?'正解':'不正解'}</h2>${ok?'':`<p><b>正解：</b>${esc(x.c[0])}</p>`}<p>${esc(x.e)}</p></div><div style="margin-top:14px"><button class="btn" id="next">${last?'結果を見る':'次の問題へ'}</button></div>`;
+  fb.querySelector('#next').onclick=()=>{if(last)result();else{run.i++;ask()}};
+  fb.scrollIntoView({block:'nearest',behavior:'smooth'});
+}
+function survey(){
+  if(st.sv||st.n<SURVEY_AT||!FORM.startsWith('https://docs.google.com/forms/'))return '';
+  st.sv=true;save();
+  return `<div class="sv"><h2>${SURVEY_AT}問おつかれさまでした</h2><p>見学をよりよくするため、感想を聞かせてください。匿名で、1〜2分で終わります。学びになったこと、足りなかったこと、見学での要望を書けます。答えなくても続きは解けます。</p><a class="btn" id="sv" href="${esc(FORM)}" target="_blank" rel="noopener">アンケートに答える（任意）</a></div>`;
+}
+function result(){
+  track('drill_complete',run.mode);
+  const k=run.res.filter(Boolean).length,left=Q.length-seen().length;
+  app.innerHTML=`<p class="lab">今回の結果</p><p class="res big">${k} / ${run.qs.length}</p><p>${k===run.qs.length?'全問正解です。':'間違えた問題は、ホームの「間違えた問題」からもう一度解けます。'}${left?`残りは${left}問です。`:'これで30問すべて解きました。'}</p>${survey()}
+  <ul class="list">${run.qs.map((x,i)=>`<li><b class="${run.res[i]?'':'ng'}">${run.res[i]?'正解':'不正解'}</b><span>${esc(x.q)}</span></li>`).join('')}</ul>
+  <button class="btn" id="again">もう5問</button><div style="margin-top:10px"><button class="btn alt" id="hm">ホームへ</button></div>`;
+  app.querySelector('#again').onclick=()=>start('normal');
+  app.querySelector('#hm').onclick=home;
+  window.scrollTo(0,0);
+}
+home();
+}
+</script>
+</body>
+</html>
